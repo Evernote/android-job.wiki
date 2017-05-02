@@ -10,7 +10,7 @@ dependencies {
 
 ## Notable changes
 ### Transient Bundle
-The new version will support the [transient Bundle](https://developer.android.com/reference/android/app/job/JobInfo.Builder.html#setTransientExtras(android.os.Bundle)) with all APIs. It's not guaranteed that a transient Job will run, but if the time frame is until it starts is really short, then you can use this feature to pass in a real `Bundle`. 
+The new version will support the [transient Bundle](https://developer.android.com/reference/android/app/job/JobInfo.Builder.html#setTransientExtras(android.os.Bundle)) with all APIs. It's not guaranteed that a transient Job will run, but if the time frame until the job starts is short, then you can use this feature to pass in a real `Bundle`. 
 ```java
 Bundle bundle = new Bundle();
 bundle.putString("key", "value");
@@ -35,5 +35,5 @@ new JobRequest.Builder("tag")
 ### API changes
 Only minor changes were made and shouldn't affect most apps.
 * Deprecated methods were removed.
-* The `JobManager.Config` class was renamed to `JobConfig` to make it possible to change settings before the `JobManager` is created. Most apps don't need to make any changes. This is only useful for testing purposes.
 * Remove `setPersisted()` method. This didn't work reliable and jobs were persisted nonetheless. The library will run your job in all cases and reschedule them when necessary. The only exception are transient jobs (see above). So a job is either persisted by default or transient, if you pass in a transient `Bundle`. 
+* The `JobManager.Config` class was renamed to `JobConfig` to make it possible to change settings before the `JobManager` is created. Most apps don't need to make any changes. This is only useful for testing purposes.
