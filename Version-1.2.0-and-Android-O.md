@@ -1,5 +1,7 @@
 Version 1.2.0 is currently in [development](https://github.com/evernote/android-job/tree/dev-1.2) and will support all features from [Android O](https://developer.android.com/preview/index.html). If you test your app on an Android O preview build, please give the new version a try. It contains a few features, which will ease the compatibility with the new [background execution limits](https://developer.android.com/preview/features/background.html).
 
+Please use this version only for internal testing. Until Android O isn't ready, this preview isn't intended for production builds.
+
 ## Setup
 
 ```groovy
