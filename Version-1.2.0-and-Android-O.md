@@ -3,14 +3,6 @@ Version 1.2.0 is currently in [development](https://github.com/evernote/android-
 ## Setup
 
 ```groovy
-repositories {
-    jcenter()
-
-    maven {
-        url 'https://oss.sonatype.org/content/repositories/snapshots/'
-    }
-}
-
 dependencies {
     compile 'com.evernote:android-job:1.2.0-alpha1'
 }
