@@ -25,7 +25,7 @@ new JobRequest.Builder("tag")
 ```
 
 ### Start jobs immediately
-A new `startNow()` method was added to start jobs immediately. Such a job is similar to an exact job, e.g. it's not allowed to specify any requirements. Compared to implementing your own `Service` class, immediately starting jobs are easier to setup, acquire a wake lock automatically and can be rescheduled. Especially here the transient bundle feature makes sense.
+A new `startNow()` method was added to start jobs immediately. Such a job is similar to an exact job, e.g. there are no additional parameters to specify. Compared to implementing your own `Service` class, `startNow()` is simpler to setup, since the acquisition of a wake lock is automatic and the job can also be rescheduled. The transient bundle makes a lot of sense in this implementation.
 ```java
 new JobRequest.Builder("tag")
         .startNow()
@@ -35,7 +35,7 @@ new JobRequest.Builder("tag")
 ```
 
 ### New job requirements
-The new required network type `METERED` is support with all API levels. The new requirements battery not low and storage not low are supported as well.
+The new network type [METERED](https://developer.android.com/reference/android/app/job/JobInfo.html#NETWORK_TYPE_METERED) is supported with all API levels. You are also now able to require "sufficient battery" and/or "sufficient storage" before a Job can be run.
 ```java
 new JobRequest.Builder("tag")
         .setExecutionWindow(40_000L, 50_000L)
@@ -47,7 +47,7 @@ new JobRequest.Builder("tag")
 ```
 
 ### Add helper class to run jobs daily
-A common scenario is to run a job once day. This couldn't be implemented easily with a periodic job, because the the first period needs to be delayed and the interval shouldn't shift. There is a newer helper class `DailyJob` to run a job only once a day.
+A common scenario is to run a job once day. This couldn't be implemented easily with a periodic job, because the the first period needs to be delayed and the interval shouldn't shift. The new helper class `DailyJob` should ease the setting up of such jobs.
 ```java
 public class DailySyncJob extends DailyJob {
 
@@ -77,6 +77,6 @@ public class DailySyncJob extends DailyJob {
 ### API changes
 Only minor changes were made and shouldn't affect most apps.
 * Deprecated methods were removed.
-* Remove `setPersisted()` method. This didn't work reliable and jobs were persisted nonetheless. The library will run your job in all cases and reschedule them when necessary. The only exception are transient jobs (see above). So a job is either persisted by default or transient, if you pass in a transient `Bundle`. 
+* Remove `setPersisted()` method. This didn't work reliably and jobs were persisted nonetheless. The library will run your job in all cases and reschedule them when necessary. The only exception are transient jobs (see above). So a job is either persisted by default or transient - a job is considered to be transient if you pass in a transient `Bundle`. 
 * The `JobManager.Config` class was renamed to `JobConfig` to make it possible to change settings before the `JobManager` is created. Most apps don't need to make any changes. This is only useful for testing purposes.
 * Remove `startWakefulService()` from the `Job` class. This isn't needed anymore with the new `JobIntentService` class from the support library.
