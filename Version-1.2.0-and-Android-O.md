@@ -1,12 +1,12 @@
 Version 1.2.0 is currently in [development](https://github.com/evernote/android-job/tree/dev-1.2) and will support all features from [Android O](https://developer.android.com/preview/index.html). If you test your app on an Android O preview build, please give the new version a try. It contains a few features, which will ease the compatibility with the new [background execution limits](https://developer.android.com/preview/features/background.html).
 
-Please use this version only for internal testing. Until Android O isn't ready, this preview isn't intended for production builds.
+Although this version is marked as alpha we don't expect any major changes in the final version. Compatibility between the alpha and the final version will be guaranteed. 
 
 ## Setup
 
 ```groovy
 dependencies {
-    compile 'com.evernote:android-job:1.2.0-alpha1'
+    compile 'com.evernote:android-job:1.2.0-alpha2'
 }
 ```
 
@@ -34,8 +34,49 @@ new JobRequest.Builder("tag")
         .schedule();
 ```
 
+### New job requirements
+The new required network type `METERED` is support with all API levels. The new requirements battery not low and storage not low are supported as well.
+```java
+new JobRequest.Builder("tag")
+        .setExecutionWindow(40_000L, 50_000L)
+        .setRequiredNetworkType(JobRequest.NetworkType.METERED)
+        .setRequiresStorageNotLow(true)
+        .setRequiresBatteryNotLow(true)
+        .build()
+        .schedule();
+```
+
+### Add helper class to run jobs daily
+A common scenario is to run a job once day. This couldn't be implemented easily with a periodic job, because the the first period needs to be delayed and the interval shouldn't shift. There is a newer helper class `DailyJob` to run a job only once a day.
+```java
+public class DailySyncJob extends DailyJob {
+
+    public static final String TAG = "DailySyncJob";
+
+    public static void schedule() {
+        if (!JobManager.instance().getAllJobRequestsForTag(TAG).isEmpty()) {
+            // job already scheduled, nothing to do
+            return;
+        }
+        
+        JobRequest.Builder builder = new JobRequest.Builder(TAG).setRequiredNetworkType(JobRequest.NetworkType.UNMETERED);
+        
+        // run job between 11pm and 6am
+        DailyJob.schedule(builder, TimeUnit.HOURS.toMillis(23), TimeUnit.HOURS.toMillis(6));
+    }
+
+    @NonNull
+    @Override
+    protected DailyJobResult onRunDailyJob(Params params) {
+        // do something
+        return DailyJobResult.SUCCESS;
+    }
+}
+```
+
 ### API changes
 Only minor changes were made and shouldn't affect most apps.
 * Deprecated methods were removed.
 * Remove `setPersisted()` method. This didn't work reliable and jobs were persisted nonetheless. The library will run your job in all cases and reschedule them when necessary. The only exception are transient jobs (see above). So a job is either persisted by default or transient, if you pass in a transient `Bundle`. 
 * The `JobManager.Config` class was renamed to `JobConfig` to make it possible to change settings before the `JobManager` is created. Most apps don't need to make any changes. This is only useful for testing purposes.
+* Remove `startWakefulService()` from the `Job` class. This isn't needed anymore with the new `JobIntentService` class from the support library.
