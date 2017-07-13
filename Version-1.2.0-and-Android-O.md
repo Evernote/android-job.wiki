@@ -74,6 +74,21 @@ public class DailySyncJob extends DailyJob {
 }
 ```
 
+### Custom logger
+You can use the `JobConfig` class to add a custom logger and to disable logging.
+```java
+// disable logcat
+JobConfig.setLogcatEnabled(false);
+
+// custom logger
+JobConfig.addLogger(new JobLogger() {
+    @Override
+    public void log(int priority, @NonNull String tag, @NonNull String message, @Nullable Throwable t) {
+        Log.println(priority, tag, message);
+        }
+    });
+```
+
 ### API changes
 Only minor changes were made and shouldn't affect most apps.
 * Deprecated methods were removed.
