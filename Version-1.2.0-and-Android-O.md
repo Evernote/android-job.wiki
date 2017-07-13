@@ -85,8 +85,8 @@ JobConfig.addLogger(new JobLogger() {
     @Override
     public void log(int priority, @NonNull String tag, @NonNull String message, @Nullable Throwable t) {
         Log.println(priority, tag, message);
-        }
-    });
+    }
+});
 ```
 
 ### API changes
