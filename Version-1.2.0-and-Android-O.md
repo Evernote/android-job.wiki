@@ -6,7 +6,7 @@ Although this version is marked as alpha, we don't expect any major changes in t
 
 ```groovy
 dependencies {
-    compile 'com.evernote:android-job:1.2.0-alpha3'
+    compile 'com.evernote:android-job:1.2.0-alpha4'
 }
 ```
 
