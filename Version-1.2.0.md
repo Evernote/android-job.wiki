@@ -1,16 +1,6 @@
-Version 1.2.0 is currently in [development](https://github.com/evernote/android-job/tree/dev-1.2) and will support all features from [Android O](https://developer.android.com/preview/index.html). If you test your app on an Android O preview build, please give the new version a try. It contains a few new features, which will ease the compatibility with the new [background execution limits](https://developer.android.com/preview/features/background.html).
+Version `1.2.0` supports all features from [Android O](https://developer.android.com/preview/index.html) and adds compatibility for the new [background execution limits](https://developer.android.com/preview/features/background.html).
 
-Although this version is marked as alpha, we don't expect any major changes in the final version. Compatibility between the alpha and the final version will be guaranteed. 
-
-## Setup
-
-```groovy
-dependencies {
-    compile 'com.evernote:android-job:1.2.0-RC6'
-}
-```
-
-## Notable changes
+## New features
 ### Transient Bundle
 The new version will support the [transient Bundle](https://developer.android.com/reference/android/app/job/JobInfo.Builder.html#setTransientExtras(android.os.Bundle)) with all APIs. It's not guaranteed that a transient Job will run, but if the time frame until the job starts is short, then you can use this feature to pass in a real `Bundle`. 
 ```java
@@ -89,7 +79,7 @@ JobConfig.addLogger(new JobLogger() {
 });
 ```
 
-### API changes
+### Breaking API changes
 Only minor changes were made and shouldn't affect most apps.
 * Deprecated methods were removed.
 * Remove `setPersisted()` method. This didn't work reliably and jobs were persisted nonetheless. The library will run your job in all cases and reschedule them when necessary. The only exception are transient jobs (see above). So a job is either persisted by default or transient - a job is considered to be transient if you pass in a transient `Bundle`. 
