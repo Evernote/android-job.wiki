@@ -230,7 +230,7 @@ If you don't want that a job can run after a reboot, then you need to register y
 
 You can also use a transient job if your job shouldn't run after your process had died.
 
-### What data is library storing locally?
+### What data is the library storing locally?
 
 All job information are stored in a shared preference file called `evernote_jobs.xml` and in a database called `evernote_jobs.db`. With Android Marshmallow Google introduced the auto backup feature. You should exclude these files so that they aren't backed up.
 
