@@ -252,4 +252,4 @@ And then referring to it in your application tag in `AndroidManifest.xml`:
 
 ### Can I use the library with Xamarin Android?
 
-Yes, you can. You can read more about it at #379 and [this sample](https://github.com/Dooks123/Android-Job-XamarinBinding).
+Yes, you can. You can read more about it at [#379](https://github.com/evernote/android-job/issues/379) and [this sample](https://github.com/Dooks123/Android-Job-XamarinBinding).
