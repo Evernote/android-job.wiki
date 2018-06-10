@@ -77,7 +77,7 @@ public class AsyncJob extends Job {
                 // do async operation here
 
                 SystemClock.sleep(3_000L);
-                countDownLatch.countDown();
+                countDownLatch.countDown(); // consider doing this in onCancel(), too
             }
         }.start();
 
