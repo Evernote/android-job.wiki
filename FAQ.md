@@ -16,7 +16,7 @@ private void runJobImmediately() {
 Use the `DailyJob` helper class. Notice that the sample job extends `DailyJob` and uses `DailyJob.schedule(..)` for scheduling the job.
 
 ```java
-public static final class MyDailyJob extends DailyJob {
+public final class MyDailyJob extends DailyJob {
     
     public static final String TAG = "MyDailyJob";
 
