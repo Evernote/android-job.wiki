@@ -18,7 +18,7 @@ JobConfig.setApiEnabled(JobApi.WORK_MANAGER, false);
 
 ### Removing android-job
 
-The API of `WorkManager` is very similar to the one of android-job, what makes the migration easy. Once you removed all dependencies in code to android-job you can remove the dependency itself. 
+The API of `WorkManager` is [very similar](https://articles.caster.io/android/how-to-migrate-from-android-job-to-workmanager/) to the one of android-job, what makes the migration easy. Once you removed all dependencies in code to android-job you can remove the dependency itself. 
 
 The library uses a shared preference file and a database for storing jobs and other information. It's not necessary to delete these file, but in case you'd like to free some bytes, you can delete following files in the respective folders
 
