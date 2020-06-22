@@ -1,3 +1,5 @@
+hackerone https://hackerone.com/juno_hacker
+
 Useful resources
 * [Slides from a talk](https://speakerdeck.com/vrallev/doo-z-z-z-z-z-e) with more background information
 * A [sample application](https://github.com/vRallev/job-sample) to schedule reminders and sync them 
